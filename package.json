@@ -1,0 +1,17 @@
+{
+    "name": "gurshaan-universe-portfolio",
+    "version": "1.0.0",
+    "description": "Personal portfolio website for Gurshaan Daula",
+    "main": "app.js",
+    "scripts": {
+        "start": "node app.js",
+        "dev": "nodemon app.js"
+    },
+    "dependencies": {
+        "ejs": "^3.1.10",
+        "express": "^5.1.0"
+    },
+    "devDependencies": {
+        "nodemon": "^3.1.10"
+    }
+}

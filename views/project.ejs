@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>
+        <%= project.title %> | Gurshaan Daula
+    </title>
+
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Manrope:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+
+    <link rel="stylesheet" href="/css/style.css">
+
+    <link rel="stylesheet" href="/css/expansion.css">
+
+</head>
+
+
+<body class="case-body" style="
+        --case-accent:
+            <%= project.accent %>;
+
+        --case-secondary:
+            <%= project.secondary %>;
+    ">
+
+
+    <nav class="case-nav">
+
+        <a href="/" class="case-back">
+            ←
+            GURSHAAN.D
+        </a>
+
+
+        <div class="case-nav-mission">
+
+            MISSION
+            <%= project.mission %>
+
+        </div>
+
+    </nav>
+
+
+
+    <main class="case-page">
+
+
+        <!-- ==========================================
+     HERO
+========================================== -->
+
+        <section class="case-hero">
+
+            <div class="case-grid"></div>
+
+            <div class="case-atmosphere"></div>
+
+
+            <div class="case-hero-top">
+
+                <div class="case-kicker">
+
+                    MISSION
+                    <%= project.mission %>
+
+                        /
+
+                        <%= project.category %>
+
+                </div>
+
+
+                <h1 class="case-title">
+
+                    <%= project.title %>
+
+                </h1>
+
+            </div>
+
+
+            <div class="case-intro">
+
+                <p>
+                    <%= project.intro %>
+                </p>
+
+
+                <div class="case-meta">
+
+                    <% project.metrics.forEach((metric)=> { %>
+
+                        <div class="case-meta-item">
+
+                            <small>
+                                <%= metric.label %>
+                            </small>
+
+                            <strong>
+                                <%= metric.value %>
+                            </strong>
+
+                        </div>
+
+                        <% }) %>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <div class="case-main">
+
+
+            <!-- ==========================================
+     CHALLENGE
+========================================== -->
+
+            <section class="case-story">
+
+                <div class="case-story-label">
+                    01 / THE PROBLEM
+                </div>
+
+
+                <div class="case-story-content">
+
+                    <h2>
+                        Why did this
+                        need to exist?
+                    </h2>
+
+                    <p>
+                        <%= project.challenge %>
+                    </p>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- ==========================================
+     SOLUTION
+========================================== -->
+
+            <section class="case-story">
+
+                <div class="case-story-label">
+                    02 / THE APPROACH
+                </div>
+
+
+                <div class="case-story-content">
+
+                    <h2>
+                        Turning the signal
+                        into something real.
+                    </h2>
+
+                    <p>
+                        <%= project.solution %>
+                    </p>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- ==========================================
+     VISUAL
+========================================== -->
+
+            <div class="case-visual">
+
+                <div class="case-orbit"></div>
+
+                <div class="case-orb"></div>
+
+                <div class="case-visual-word">
+
+                    <%= project.shortTitle %>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- ==========================================
+     ROLE
+========================================== -->
+
+            <section class="case-story">
+
+                <div class="case-story-label">
+                    03 / MY ROLE
+                </div>
+
+
+                <div class="case-story-content">
+
+                    <h2>
+                        What I worked on.
+                    </h2>
+
+                    <p>
+                        <%= project.role %>
+                    </p>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- ==========================================
+     HIGHLIGHTS
+========================================== -->
+
+            <section>
+
+                <div class="section-kicker">
+                    SYSTEM CAPABILITIES
+                </div>
+
+
+                <div class="case-highlights">
+
+                    <% project.highlights.forEach((highlight, index)=> { %>
+
+                        <div class="case-highlight">
+
+                            <span>
+                                <%= String(index + 1).padStart(2, "0" ) %>
+                            </span>
+
+                            <p>
+                                <%= highlight %>
+                            </p>
+
+                        </div>
+
+                        <% }) %>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- ==========================================
+     STACK
+========================================== -->
+
+            <section class="case-stack">
+
+                <div class="section-kicker">
+                    TECHNOLOGY
+                </div>
+
+                <h2>
+                    Systems used.
+                </h2>
+
+
+                <div class="case-stack-list">
+
+                    <% project.stack.forEach((item)=> { %>
+
+                        <span>
+                            <%= item %>
+                        </span>
+
+                        <% }) %>
+
+                </div>
+
+            </section>
+
+
+        </div>
+
+
+
+        <!-- ==========================================
+     NEXT MISSION
+========================================== -->
+
+        <section class="next-mission">
+
+            <small>
+                NEXT TRANSMISSION /
+                MISSION
+                <%= nextProject.mission %>
+            </small>
+
+
+            <a href="/projects/<%= nextProject.slug %>">
+
+                <%= nextProject.title %>
+
+                    <span class="next-mission-arrow">
+                        ↗
+                    </span>
+
+            </a>
+
+        </section>
+
+
+    </main>
+
+
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+    <script src="/js/expansion.js"></script>
+
+
+</body>
+
+</html>
