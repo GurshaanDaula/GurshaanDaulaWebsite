@@ -8,6 +8,11 @@ gsap.registerPlugin(ScrollTrigger);
 const prefersReducedMotion =
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+const isMobile =
+    window.matchMedia(
+        "(max-width: 800px)"
+    ).matches;
+
 
 /* =========================================================
    PRELOADER — CINEMATIC BOOT
@@ -164,24 +169,24 @@ function finishLoading() {
 }
 
 
-const loadingInterval =
-    setInterval(
-        () => {
+const loadingInterval = []
+setInterval(
+    () => {
 
-            updateLoader();
+        updateLoader();
 
 
-            if (
-                fakeProgress >= 100
-            ) {
+        if (
+            fakeProgress >= 100
+        ) {
 
-                finishLoading();
+            finishLoading();
 
-            }
+        }
 
-        },
-        110
-    );
+    },
+    110
+);
 
 
 if (skipLaunch) {
@@ -384,10 +389,9 @@ let height;
 let stars = [];
 
 const STAR_COUNT =
-    window.innerWidth < 700
-        ? 90
+    window.innerWidth < 800
+        ? 45
         : 180;
-
 
 class Star {
 
@@ -654,10 +658,14 @@ function createShootingStar() {
 }
 
 
-setInterval(
-    createShootingStar,
-    6000
-);
+if (!isMobile) {
+
+    setInterval(
+        createShootingStar,
+        6000
+    );
+
+}
 
 
 /* =========================================================
@@ -958,8 +966,10 @@ if (!prefersReducedMotion) {
    HERO PARALLAX
 ========================================================= */
 
-if (!prefersReducedMotion) {
-
+if (
+    !prefersReducedMotion &&
+    !isMobile
+) {
     gsap.to(
         ".hero-name",
         {
